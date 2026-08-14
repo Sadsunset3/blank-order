@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: #fff;
+    color: #000;
+    font-family: 'Segoe UI Variable Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+  }
+
+  ::selection {
+    background: #000;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .blank-border {
+    border: 1px solid #e5e5e5;
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, #e5e5e5 1px, transparent 1px),
+      linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+
+  .order-line {
+    height: 1px;
+    width: 100%;
+    background-color: #e5e5e5;
+  }
+
+  .vertical-rhythm {
+    border-left: 1px solid #e5e5e5;
+  }
+
+  .hover-lift {
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    border-color: #000;
+  }
+
+  .order-field {
+    aspect-ratio: 1 / 1;
+    opacity: 0.9;
+    mask-image: linear-gradient(to left, black 54%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, black 54%, transparent 100%);
+  }
+
+  .order-field-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.5rem, 1vw, 0.8rem);
+    height: 100%;
+    width: 100%;
+    padding: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .order-cell {
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e5e5e5;
+    background: rgba(255, 255, 255, 0.72);
+    animation: order-cell-breathe 8s ease-in-out infinite;
+  }
+
+  .order-cell:nth-child(3n) {
+    animation-delay: -1.5s;
+  }
+
+  .order-cell:nth-child(5n) {
+    animation-delay: -3s;
+  }
+
+  .order-cell-active {
+    border-color: #000;
+    background: #000;
+  }
+
+  .order-scan {
+    position: absolute;
+    inset-block: 1.5rem;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+    opacity: 0.35;
+    animation: order-scan 9s ease-in-out infinite;
+  }
+
+  .philosophy-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to right, transparent 0, transparent calc(100% - 1px), #e5e5e5 calc(100% - 1px)),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.035), transparent 38%);
+  }
+
+  .principle-map {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1.2vw, 0.9rem);
+    padding: clamp(1rem, 2vw, 1.4rem);
+  }
+
+  .principle-mark {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    animation: principle-mark-breathe 7.5s ease-in-out infinite;
+  }
+
+  .principle-mark:nth-child(4n) {
+    animation-delay: -1.8s;
+  }
+
+  .principle-mark:nth-child(7n) {
+    animation-delay: -3.2s;
+  }
+
+  .principle-mark-strong {
+    border-color: #000;
+    background: #000;
+  }
+
+  .principle-axis {
+    position: absolute;
+    background: #000;
+    opacity: 0.18;
+  }
+
+  .principle-axis-x {
+    left: 1.4rem;
+    right: 1.4rem;
+    top: 50%;
+    height: 1px;
+    transform: translateY(-50%);
+  }
+
+  .principle-axis-y {
+    bottom: 1.4rem;
+    left: 50%;
+    top: 1.4rem;
+    width: 1px;
+    transform: translateX(-50%);
+  }
+
+  .belief-card {
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .belief-card:hover {
+    border-color: #000;
+    background-color: #fbfbfb;
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes order-cell-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+
+  45% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes order-scan {
+  0%,
+  18% {
+    transform: translateX(0);
+  }
+
+  58%,
+  100% {
+    transform: translateX(min(34vw, 420px));
+  }
+}
+
+@keyframes principle-mark-breathe {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: translateY(0) scale(1);
+  }
+
+  48% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
